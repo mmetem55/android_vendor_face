@@ -1,0 +1,12 @@
+on post-fs-data
+    # tmpfs directory for the plain template; flash holds only the sealed copy
+    mkdir /mnt/vendor/face_ram 0700 system system
+
+# Stock path (symlink to the HAL binary); the SenseTime license is bound to this argv[0].
+service vendor.face-hal-X6837 /vendor/bin/hw/android.hardware.biometrics.face@1.0-service.example
+    class late_start
+    user system
+    group system camera
+    interface aidl android.hardware.biometrics.face.IFace/default
+    task_profiles ProcessCapacityHigh
+

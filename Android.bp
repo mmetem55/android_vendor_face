@@ -1,0 +1,64 @@
+// Face HAL (AIDL android.hardware.biometrics.face) for 2D RGB front cameras with the SenseTime matcher.
+
+cc_binary {
+    name: "android.hardware.biometrics.face-service.X6837",
+    vendor: true,
+    relative_install_path: "hw",
+    // The SenseTime license is bound to the argv[0] of the stock path; init starts that path, a symlink to this binary.
+    symlinks: ["android.hardware.biometrics.face@1.0-service.example"],
+    init_rc: ["face-service.rc"],
+    vintf_fragments: ["face-service.xml"],
+
+    srcs: [
+        "FaceCamera.cpp",
+        "Face.cpp",
+        "FaceGuard.cpp",
+        "Lockout.cpp",
+        "Session.cpp",
+        "StEngine.cpp",
+        "TemplateStore.cpp",
+        "Antispoof.cpp",
+        "LightProbe.cpp",
+        "main.cpp",
+        "pad/Nn.cpp",
+        "pad/Pad.cpp",
+        "pad/third_party/libfacedetection/facedetectcnn.cpp",
+        "pad/third_party/libfacedetection/facedetectcnn-data.cpp",
+        "pad/third_party/libfacedetection/facedetectcnn-model.cpp",
+    ],
+
+    arch: {
+        arm64: {
+            cflags: ["-D_ENABLE_NEON"],
+        },
+    },
+
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+        "-D__ANDROID_VNDK__",
+        "-O3",
+    ],
+
+    // The stock libcamera2ndk_vendor prebuilt does not export the NDK camera headers.
+    include_dirs: ["frameworks/av/camera/ndk/include"],
+
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcamera2ndk_vendor",
+        "libcutils",
+        "liblog",
+        "libmediandk",
+        "libnativewindow",
+        "libstfaceunlockppl",
+    ],
+
+    static_libs: [
+        "android.hardware.biometrics.common-V3-ndk",
+        "android.hardware.biometrics.face-V3-ndk",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.keymaster-V4-ndk",
+    ],
+}
