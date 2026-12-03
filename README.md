@@ -139,11 +139,10 @@ The ONNX models are converted to the `.nn` format of the inference engine in `pa
 
 | | |
 |-|-|
-| Device | Infinix X6837 (Hot 40 Pro) |
-| Front camera | GC32E1 |
-| Android | LineageOS 24.0 (Android 17) |
-| Kernel | 6.12 (android16-6.12) |
-| SELinux | Enforcing |
+| Device | Infinix Hot 40 Pro (X6837) |
+| Chipset | Mediatek Helio G99 (mt6789) |
+| Android | LineageOS 24.0 Android 17 |
+| Kernel | 6.12.92-android16-6-4k |
 
 ## License
 
